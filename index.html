@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkyCast — Live Weather App</title>
+  <meta name="description" content="SkyCast shows real-time weather and a 5-day forecast for any city, powered by the free Open-Meteo API.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="_shared/assistant.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="logo" href="#"><i class="fa-solid fa-cloud-sun logo-i"></i>Sky<span class="accent">Cast</span></a>
+      <button class="loc-btn" id="locBtn"><i class="fa-solid fa-location-crosshairs"></i> My location</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="search">
+      <form id="searchForm" class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="searchInput" type="text" placeholder="Search a city, e.g. Lahore, Tokyo, London..." autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
+      <div class="suggest" id="suggest"></div>
+    </section>
+
+    <div id="status" class="status"><div class="spinner"></div> Loading weather...</div>
+
+    <section class="now" id="nowCard" hidden>
+      <div class="now-main">
+        <div class="now-temp">
+          <img id="nowIcon" class="w-icon" alt="weather icon">
+          <div>
+            <h2 id="nowTemp">--°</h2>
+            <p id="nowCond">--</p>
+          </div>
+        </div>
+        <div class="now-meta">
+          <h3 id="nowCity">--</h3>
+          <p id="nowDate">--</p>
+          <div class="stats">
+            <span><i class="fa-solid fa-droplet"></i><b id="statHum">--</b> Humidity</span>
+            <span><i class="fa-solid fa-wind"></i><b id="statWind">--</b> Wind</span>
+            <span><i class="fa-solid fa-temperature-arrow-up"></i><b id="statMax">--</b> High</span>
+            <span><i class="fa-solid fa-temperature-arrow-down"></i><b id="statMin">--</b> Low</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="forecast" id="forecastSection" hidden>
+      <h3 class="sec-title"><i class="fa-solid fa-calendar-week"></i> 5-Day Forecast</h3>
+      <div class="fc-grid" id="fcGrid"></div>
+    </section>
+
+    <section class="tips">
+      <h3 class="sec-title"><i class="fa-solid fa-lightbulb"></i> Weather tips</h3>
+      <div class="tips-grid">
+        <div class="tip"><i class="fa-solid fa-sun"></i><h4>Sunny</h4><p>Wear sunscreen and stay hydrated.</p></div>
+        <div class="tip"><i class="fa-solid fa-cloud-rain"></i><h4>Rainy</h4><p>Carry an umbrella and drive safe.</p></div>
+        <div class="tip"><i class="fa-solid fa-snowflake"></i><h4>Cold</h4><p>Layer up and keep your head warm.</p></div>
+        <div class="tip"><i class="fa-solid fa-wind"></i><h4>Windy</h4><p>Secure loose items outdoors.</p></div>
+      </div>
+    </section>
+  </main>
+
+    <footer class="footer">
+    <div class="wrap footer-grid">
+      <div class="f-brand">
+        <h3><i class="fa-solid fa-cloud-sun"></i>Sky<span class="accent">Cast</span></h3>
+        <p>Live weather, real data — powered by Open-Meteo.</p>
+        <div class="f-social">
+          <a href="https://github.com/remshabangash" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/remsha-bangash/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="mailto:bangashremsha0@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="f-col">
+        <h4>Explore</h4>
+        <a href="#nowCard">Weather</a>
+      <a href="#forecastSection">Forecast</a>
+      <a href="#searchForm">Search</a>
+      </div>
+      <div class="f-col">
+        <h4>About</h4>
+        <a href="https://remshabangash.github.io" target="_blank" rel="noopener">Portfolio</a>
+        <a href="https://github.com/remshabangash" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:bangashremsha0@gmail.com">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="wrap">
+        <span>&copy; 2026 Remsha Bangash</span>
+        <span><a href="https://www.linkedin.com/in/remsha-bangash/" target="_blank" rel="noopener" class="f-link">LinkedIn</a> &middot; <a href="https://github.com/remshabangash" target="_blank" rel="noopener" class="f-link">GitHub</a> &middot; <a href="mailto:bangashremsha0@gmail.com" class="f-link">Email</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.ASSISTANT_CONFIG = {
+      name: 'Sky',
+      avatar: 'S',
+      accent: '#38bdf8',
+      accent2: '#6366f1',
+      dark: true,
+      greeting: 'Hi, I\u2019m Sky! Search any city above, or ask me about weather tips, features, or the app itself.',
+      fallback: 'I can help with this weather app. Try \u201cHow does it work?\u201d, \u201cWeather tips\u201d or \u201cfeatures\u201d.',
+      chips: ['How does it work?', 'Weather tips', 'Features'],
+      knowledge: [
+        { regex: /^(hi|hello|hey)\b/, reply: 'Hello! \u{1F31E} Ask me anything about SkyCast, or search a city up top to see live weather.' },
+        { regex: /^(thank|thanks)\b/, reply: 'Glad to help! Anything else?' },
+        { keys: ['how does it work', 'how it work', 'how do', 'data'], reply: 'SkyCast uses the free Open-Meteo API. When you search a city, it geocodes the name to coordinates, then fetches live conditions + a 5-day forecast. No API key needed!' },
+        { keys: ['tip', 'advice', 'how to dress', 'umbrella'], reply: 'Weather tips: sunny \u2192 sunscreen & water; rainy \u2192 umbrella & careful driving; cold \u2192 layers & hat; windy \u2192 secure loose items.' },
+        { keys: ['feature', 'what can', 'what does'], reply: 'You can search any city, use your current location (location button), see live temp/conditions/humidity/wind, and a 5-day forecast.' },
+        { keys: ['my location', 'location', 'current'], reply: 'Tap the \u201cMy location\u201d button in the top bar and allow location access — SkyCast will fetch weather for where you are.' },
+        { keys: ['who made', 'about', 'project'], reply: 'SkyCast was built by Remsha Bangash with vanilla HTML, CSS and JavaScript.' }
+      ]
+    };
+  </script>
+  <script src="_shared/assistant.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
