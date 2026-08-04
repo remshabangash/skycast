@@ -13,7 +13,7 @@
   --border: rgba(255, 255, 255, 0.09);
   font-family: 'Inter', sans-serif;
 }
-body { background: var(--bg); color: var(--ink); min-height: 100vh; line-height: 1.6; }
+body { background: var(--bg); color: var(--ink); overflow-x: hidden; min-height: 100vh; line-height: 1.6; }
 h1, h2, h3, h4 { font-family: 'Sora', sans-serif; }
 img { max-width: 100%; }
 button { font-family: inherit; cursor: pointer; }
@@ -96,3 +96,5 @@ button { font-family: inherit; cursor: pointer; }
 @media (max-width: 720px) { .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; } }
 .footer-bottom .f-link { color: var(--muted); text-decoration: none; transition: color 0.2s; }
 .footer-bottom .f-link:hover { color: var(--a); }
+
+@media (max-width: 480px) { .fc-grid { grid-template-columns: 1fr; } .tips-grid { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr 1fr; } .hero h1 { font-size: 1.7rem; } .wrap { padding: 0 16px; } }
